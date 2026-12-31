@@ -1,0 +1,38 @@
+\<!DOCTYPE html>
+
+\<html lang="uk">
+\<head>
+\<meta charset="UTF-8">
+\<meta name="viewport" content="width=device-width, initial-scale=1.0">
+\<title>Для тебе ❤️\</title>
+
+\<script src="[https://telegram.org/js/telegram-web-app.js](https://telegram.org/js/telegram-web-app.js)">\</script>
+
+\<style> \* { box-sizing: border-box; }  body {     margin: 0;     min-height: 100vh;     overflow: hidden;     background: radial-gradient(circle, #57152d, #180611 65%, #080308);     color: white;     font-family: Arial, sans-serif;     display: flex;     align-items: center;     justify-content: center; }  .container {     width: 100%;     text-align: center;     position: relative;     z-index: 2; }  h1 {     color: #ffb5ce;     text-shadow: 0 0 20px #ff174f;     font-size: 23px;     animation: fade 2s forwards; }  .heart {     position: relative;     width: min(95vw, 370px);     aspect-ratio: 1;     margin: 15px auto;     animation: beat 2s 4s infinite; }  .word {     position: absolute;     transform: translate(-50%, -50%);     white-space: nowrap;     font-size: clamp(7px, 2vw, 10px);     color: #ffc0d5;     text-shadow: 0 0 8px #ff174f, 0 0 15px #ff174f;     opacity: 0;     animation: appear 1.4s ease forwards; }  .center {     position: absolute;     top: 50%;     left: 50%;     transform: translate(-50%, -50%);     width: 90%;     font-size: clamp(15px, 4vw, 22px);     font-weight: bold;     line-height: 1.5;     text-shadow: 0 0 15px #ff174f, 0 0 30px #ff174f;     opacity: 0;     animation: center 2s 4s forwards; }  .footer {     font-size: 13px;     color: #ffb5ce;     opacity: 0;     animation: fade 2s 6s forwards; }  .floating {     position: fixed;     bottom: -30px;     pointer-events: none;     animation: fly linear forwards;     z-index: 1; }  .particle {     position: fixed;     width: 4px;     height: 4px;     background: #ff9fbd;     border-radius: 50%;     box-shadow: 0 0 12px #ff174f;     animation: sparkle 2s infinite alternate; }  @keyframes fade {     to { opacity: 1; } }  @keyframes appear {     from {         opacity: 0;         filter: blur(7px);     }     to {         opacity: 1;         filter: blur(0);     } }  @keyframes center {     from {         opacity: 0;         scale: .5;         filter: blur(10px);     }     to {         opacity: 1;         scale: 1;         filter: blur(0);     } }  @keyframes beat {     0%, 100% { transform: scale(1); }     50% { transform: scale(1.035); } }  @keyframes fly {     0% {         transform: translateY(0) rotate(0);         opacity: 0;     }     15% { opacity: .9; }     100% {         transform: translateY(-110vh) rotate(360deg);         opacity: 0;     } }  @keyframes sparkle {     from { opacity: .2; transform: scale(.5); }     to { opacity: 1; transform: scale(1.5); } } \</style>
+
+\</head>
+
+\<body>
+
+\<div class="container">
+
+\<h1>Для тебе є дещо особливе ❤️\</h1>
+
+\<div class="heart" id="heart">
+
+\<div class="center">
+Я ТЕБЕ КОХАЮ\<br>
+❤️ БЕЗМЕЖНО ❤️
+\</div>
+
+\</div>
+
+\<div class="footer">
+Ти — моє найпрекрасніше диво ❤️
+\</div>
+
+\</div>
+
+\<script>  const tg = window\.Telegram.WebApp; tg.ready(); tg.expand();  const translations = [ "Я тебе кохаю", "I love you", "Je t'aime", "Te amo", "Ti amo", "Ich liebe dich", "Я тебя люблю", "Я цябе кахаю", "Eu te amo", "Te quiero", "愛してる", "사랑해", "我爱你", "我愛你", "أحبك", "אני אוהב אותך", "Σ' αγαπώ", "Ik hou van jou", "Jeg elsker deg", "Jag älskar dig", "Rakastan sinua", "Es tevi mīlu", "Aš tave myliu", "Ma armastan sind", "Miluji tě", "Ľúbim ťa", "Kocham cię", "Szeretlek", "Volim te", "Волим те", "Те сакам", "Te iubesc", "Seni seviyorum", "ฉันรักคุณ", "Anh yêu em", "நான் உன்னை காதலிக்கிறேன்", "मुझे तुमसे प्यार है", "Мен сені сүйемін", "Би чамд хайртай", "Ngiyakuthanda", "Ek is lief vir jou", "Mi amas vin", "Ég elska þig", "Maite zaitut", "Te dua", "Tá grá agam duit", "Ti tengu caru", "Ya tebya lyublyu", "אני אוהבת אותך", "愛してるよ", "أحبك كثيراً", "Te quiero mucho", "Je t'adore", "Volim te puno", "Main tumse pyaar karta hoon", "હું તને પ્રેમ કરું છું", "আমি তোমাকে ভালোবাসি", "আমি তোমায় ভালোবাসি", "ฉันรักเธอ", "Mahal kita", "Aku cinta kamu", "Saya cinta padamu", "Anh yêu em", "Kuv hlub koj", "Ke aloha nei au iā ʻoe" ];  const heart = document.getElementById("heart");  function createHeart() {     const total = translations.length;      translations.forEach((text, i) => {          const t = i / total \* Math.PI \* 2;          const x = 16 \* Math.pow(Math.sin(t), 3);          const y =             13 \* Math.cos(t)             - 5 \* Math.cos(2\*t)             - 2 \* Math.cos(3\*t)             - Math.cos(4\*t);          const word = document.createElement("div");          word.className = "word";         word.textContent = text;          word.style.left = (50 + x \* 2.6) + "%";         word.style.top = (50 - y \* 2.6) + "%";          word.style.animationDelay = (2 + i \* 0.09) + "s";          heart.appendChild(word);     }); }  function createParticles() {     for (let i = 0; i < 35; i++) {         const p = document.createElement("div");         p.className = "particle";         p.style.left = Math.random() \* 100 + "vw";         p.style.top = Math.random() \* 100 + "vh";         p.style.animationDelay = Math.random() \* 3 + "s";         document.body.appendChild(p);     } }  function floatingHearts() {     setInterval(() => {         const h = document.createElement("div");          h.className = "floating";         h.textContent = ["❤️","💕","💗","💖"][             Math.floor(Math.random() \* 4)         ];          h.style.left = Math.random() \* 100 + "vw";         h.style.fontSize = (15 + Math.random() \* 20) + "px";         h.style.animationDuration = (5 + Math.random() \* 5) + "s";          document.body.appendChild(h);          setTimeout(() => h.remove(), 11000);     }, 500); }  createHeart(); createParticles(); floatingHearts();  \</script>
+
+\</body> \</html>
